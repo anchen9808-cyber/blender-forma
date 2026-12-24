@@ -1,0 +1,85 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'unsafe-inline'; img-src blob: data:; font-src data:; connect-src blob: data:; worker-src blob:; base-uri 'none'; form-action 'none'">
+<meta name="forma-edition" content="scene-@@EDITOR@@">
+<title>@@TITLE@@ · Forma</title><style>@@STYLE@@</style></head>
+<body data-mode="color">
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+<symbol id="cube" viewBox="0 0 30 32"><path d="M15 0 29 8 15 16 1 8ZM1 10 14 18V32L1 24ZM29 10 16 18V32L29 24Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="compare" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M12 2v20M5.8 11.8h3m-1.5-1.5-1.5 1.5 1.5 1.5m7.9-1.5h3m-1.5-1.5 1.5 1.5-1.5 1.5"/></symbol>
+<symbol id="photo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m3.6 17 4.8-5 4 4 3.8-4 4.6 4.6"/><circle cx="15.75" cy="8" r="1.45"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 16v3a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-3"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8.4 8.4 0 1 1 1 7M4 4v6h6"/></symbol>
+<symbol id="orbit" viewBox="0 0 24 24"><path d="M15 6c3.9.7 7 2.5 7 5.2 0 3-4.5 5.7-10.2 5.7S2 14.2 2 11.2c0-2.5 2.8-4.65 7-5.2M9 13.3l3.6 3.6L9 20.5"/><path d="M12 3v7"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+<symbol id="sayHi" viewBox="0 0 24 24"><path d="M5 4a4 4 0 0 0-3 3m14-5a7 7 0 0 1 6 5m-6-2a3.5 3.5 0 0 1 3 3M8 14l-4-5a1.4 1.4 0 0 1 2.22-1.7l3.3 4.3-3.8-6a1.35 1.35 0 1 1 2.3-1.42l3.92 6-2.64-5a1.32 1.32 0 0 1 2.33-1.2l3.24 5.95-1.35-3a1.18 1.18 0 0 1 2.18-.9l2.55 5.84c1.8 4.1.63 7.26-2.29 8.93-2.58 1.5-5.81 1.08-8.22-.81l-4.53-3.88a1.52 1.52 0 0 1 1.77-2.41l3.3 1.82"/></symbol>
+<symbol id="drag" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3"/></symbol>
+</svg>
+
+<main>
+  <div id="stage" aria-label="交互式模型"></div>
+  <div id="still" hidden><div id="posters"></div><p id="message" role="status"></p></div>
+  <header>
+    <div class="logo"><svg><use href="#cube"/></svg>Forma<i></i><span>@@TITLE@@</span></div>
+    <div id="modes" class="glass" role="group" aria-label="显示材质">
+      <button data-mode="clay" aria-pressed="false"><i></i>白模</button>
+      <button data-mode="tint" aria-pressed="false" title="保留白模明暗的低饱和预览"><i></i>淡彩</button>
+      <button data-mode="color" aria-pressed="true"><i></i>彩色</button>
+    </div>
+    <div class="actions">
+      <button id="ref" aria-label="参考图" aria-pressed="false" title="对照设定图"><svg><use href="#photo"/></svg><span>参考图</span></button>
+      <button id="files" aria-label="作品资料" title="作品资料"><svg><use href="#arrow"/></svg><span>作品资料</span></button>
+    </div>
+  </header>
+
+  <nav id="choose" aria-label="选择模型" hidden></nav>
+  <section id="id" hidden>
+    <div class="index">MODEL <i></i> <span id="serial"></span></div>
+    <h1 id="brand"></h1><p id="bio"></p>
+  </section>
+  <aside id="sheet" class="glass" hidden>
+    <div><b id="sheetTitle">参考图</b><button id="closeRef" aria-label="关闭对照"><svg><use href="#x"/></svg></button></div>
+    <button id="refZoom" title="放大参考图"><span id="refBox"><img id="refImage" alt="参考图"></span></button>
+    <div class="artselect"></div><button id="original">完整参考图 ↗</button>
+  </aside>
+  <aside class="zoom glass" aria-label="缩放">
+    <button id="in" aria-label="放大" title="放大"><svg><use href="#plus"/></svg></button>
+    <button id="out" aria-label="缩小" title="缩小"><svg><use href="#minus"/></svg></button>
+    <i></i><button id="home" aria-label="复位" title="复位"><svg><use href="#reset"/></svg></button>
+  </aside>
+
+  <footer>
+    <div id="helloWrap"><button id="play" hidden>▶ 播放动作</button><div class="hint">拖动旋转 · 滚轮缩放</div></div>
+    <div class="controls">
+      <div id="views" class="glass strip" role="group" aria-label="选择视角">
+        <button data-view="front">正面</button>
+        <button data-view="angle">斜侧</button>
+        <button data-view="side">侧面</button>
+        <button data-view="back">背面</button>
+        <i></i><button data-view="top">俯视</button>
+        <button data-view="bottom">仰视</button>
+      </div>
+      <button id="spin" class="glass" aria-label="自动环绕" aria-pressed="false" title="自动环绕"><svg><use href="#orbit"/></svg></button>
+    </div>
+
+    <div class="readout"><span id="deg">000°</span><i></i><span>360°</span></div>
+  </footer>
+  <div id="loading" role="status"><span></span><small>正在打开模型</small></div>
+</main>
+<dialog id="downloads"><div class="modalHead"><h2>作品资料</h2><button aria-label="关闭"><svg><use href="#x"/></svg></button></div>
+  <div id="fileList"></div>
+  <p>拖动旋转，滚轮或双指缩放，右键平移。按 R 复位，空格开启或停止环绕。网页中的白模和淡彩为实时预览。</p>
+</dialog>
+<dialog id="full"><div class="modalHead"><h2>参考图</h2><button aria-label="关闭"><svg><use href="#x"/></svg></button></div><div id="whole"><img alt="完整参考图"></div></dialog>
+
+
+<script id="scene" type="application/json">@@SCENE@@</script>
+@@DATA@@
+<script id="lib">@@RUNTIME@@</script>
+<script>(()=>{'use strict';
+@@APP@@
+})();</script>
+</body></html>

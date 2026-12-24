@@ -1,0 +1,8 @@
+* text=auto eol=lf
+# Preserve the byte-level checksums of the installable bundle on Windows, macOS and Linux.
+blender-forma/** -text
+blender-forma/*.cmd whitespace=cr-at-eol
+docs/*.png binary
+blender-forma/agents/openai.yaml whitespace=cr-at-eol
+blender-forma/assets/viewer/runtime.js -diff linguist-generated=true
+blender-forma/index.html -diff linguist-generated=true

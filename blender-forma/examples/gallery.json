@@ -1,0 +1,63 @@
+{
+  "title": "示例展台",
+  "assets": [
+    {
+      "name": "收音机",
+      "note": "硬表面 · 复古调谐旋钮",
+      "details": [
+        {
+          "name": "旋钮",
+          "center": [
+            0.735,
+            0.3,
+            0.95
+          ],
+          "zoom": 2.6,
+          "angles": [
+            0,
+            0
+          ]
+        }
+      ],
+      "source": "Radio.glb",
+      "reference": "Radio-reference.png",
+      "poster": "Radio-poster.png"
+    },
+    {
+      "name": "叶芽黄鸟",
+      "note": "极简角色 · 圆润主形",
+      "details": [
+        {
+          "name": "面部",
+          "center": [
+            0.5,
+            0.44,
+            0.95
+          ],
+          "zoom": 2.4
+        }
+      ],
+      "source": "Sprout.glb",
+      "reference": "Sprout-reference.png",
+      "poster": "Sprout-poster.png"
+    },
+    {
+      "name": "双提手包",
+      "note": "软质道具 · 弧形前袋",
+      "details": [
+        {
+          "name": "前袋",
+          "center": [
+            0.5,
+            0.225,
+            1
+          ],
+          "zoom": 2.1
+        }
+      ],
+      "source": "Tote.glb",
+      "reference": "Tote-reference.png",
+      "poster": "Tote-poster.png"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Forma · 使用说明</title>
+<style>
+@font-face{font-family:Manrope;src:url('assets/viewer/manrope.woff2') format('woff2');font-weight:200 800}
+*{box-sizing:border-box}body{background:#f4f3ee;color:#23241f;font:15px/1.8 Manrope,"Microsoft YaHei UI","PingFang SC",sans-serif;margin:0}
+main{max-width:1040px;margin:auto;padding:32px 38px 60px}nav,footer,.buttons,.logo,.cover{display:flex;align-items:center;gap:12px}
+nav,footer{justify-content:space-between}.logo{font-size:25px;letter-spacing:-1.3px;font-weight:800}.logo svg{width:25px;height:28px}
+nav small,footer{font-size:12px;color:#71726b;letter-spacing:.05em}a{color:inherit;text-decoration-color:#c29521;text-underline-offset:4px}
+.cover{padding:54px 0 38px;justify-content:space-between}h1{font-size:clamp(30px,4.6vw,51px);line-height:1.25;letter-spacing:-.05em;margin:0}h1 i{font-style:normal;color:#eaab0e}
+p{color:#66685f;margin:12px 0 0}h2{font-size:20px;letter-spacing:-.03em;margin:16px 0 0}h3{font-size:15px;margin:22px 0 0}
+.buttons a{display:inline-flex;background:#ffd34d;font-weight:700;border-radius:100px;padding:12px 24px;text-decoration:none;white-space:nowrap}
+.buttons a:hover{background:#ffdf80}section{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+article{background:#fff;padding:22px 24px 28px;border-radius:23px;min-width:0}article img{display:block;width:100%;aspect-ratio:1.7;object-fit:contain}
+article p{font-size:14px}article b{font-weight:800;color:#a97c06;font-size:12px;letter-spacing:.1em}
+aside{padding:26px 0 32px;display:grid;gap:24px;grid-template-columns:1fr 1fr}aside p{font-size:14px}
+code{background:#dfded676;border-radius:5px;padding:2px 5px;font-family:Consolas,monospace;overflow-wrap:anywhere}
+footer{padding:20px 0;border-top:1px solid #24241f20;flex-wrap:wrap}footer a{font-weight:700}
+@media(max-width:720px){main{padding:18px 20px}.cover{display:block;padding:34px 0 25px}.buttons{margin-top:20px}section,aside{grid-template-columns:1fr}
+article{display:grid;grid-template-columns:85px 1fr;gap:15px;padding:18px;align-items:center}article img{aspect-ratio:1}article h2{font-size:17px;margin-top:4px}article p{font-size:13px;margin-top:7px}aside{gap:3px}nav small{font-size:10px}}
+</style></head>
+<body><main>
+<nav><div class="logo"><svg viewBox="0 0 30 32"><path d="M15 0 29 8 15 16 1 8ZM1 10 14 18V32L1 24ZM29 10 16 18V32L29 24Z" fill="#e7a300"/></svg>Forma</div><small>三维展示项目　/　使用说明</small></nav>
+<div class="cover"><div><h1>把你的作品放上展台<i>.</i></h1><p>在本机完成导入与编辑。分享时，只需发一个网页。</p></div>
+<div class="buttons"><a href="index.html">打开 Forma　↗</a></div></div>
+<section>
+<article><img src="examples/Radio-poster.png" alt="收音机示例"><div><b>01　IMPORT</b><h2>拖入已完成的模型</h2><p>打开 index.html，点击「导入模型」或拖入文件。首次导入替换示例，之后可继续添加。可以先试试 <a href="examples/Crystal.glb" download>Crystal.glb</a>。</p></div></article>
+<article><img src="examples/Sprout-poster.png" alt="黄鸟示例"><div><b>02　ARRANGE</b><h2>调整展示</h2><p>在「编辑作品」中命名、排序、设定朝向、配参考图。切到单件，拖动旋转，右键平移，滚轮缩放，保存喜欢的特写角度。</p></div></article>
+<article><img src="examples/Tote-poster.png" alt="提包示例"><div><b>03　SHARE</b><h2>导出单文件网页</h2><p>在「导出展示」选择全部或某一件，下载 HTML。收件人可以离线打开。重新编辑时把导出的网页拖回工作台。</p></div></article>
+</section>
+<aside><div><h3>哪些文件能直接拖入？</h3><p>推荐 GLB。支持 Draco、Meshopt 和模型内已有的动作。glTF、OBJ、常见 FBX 的外置 BIN、MTL 和图片需一起选择。STL 可直接显示几何。贴图请用 PNG、JPEG 或 WebP。不同格式的复杂材质可能有差异。</p>
+<h3>只有 .blend 工程怎么办？</h3><p>Windows 安装 Blender 后，双击 <code>导入Blender.cmd</code> 选文件，或把一个或多个工程拖到它上面。新工作台会保存在首个文件旁，源工程不变。也可在 Blender 中将目标物体导出为 GLB，再拖入网页。已有动作请随 GLB 一起导出，直接读 .blend 只取当前帧。</p>
+</div><div><h3>接收建模 Skill 的结果</h3><p>保留产物目录结构，用导入工具选择 <code>capture.json</code>。也可将完整目录作为独立的 <code>blender-forma</code> 技能使用。命令行和参数见<a href="references/workflow.md">构建与校验</a>。工作台网页无需安装技能。</p>
+<h3>分享前请检查</h3><p>编辑临时保存在当前页面，关闭前请导出。网页会嵌入模型和勾选的图片，隐藏下载按钮仍不能防止提取。白模和淡彩是实时效果，同框时用各模型的最长边对齐大小。查看三维需要 WebGL 2，导出时勾选预览图可以为其他设备提供静态预览。</p>
+</div></aside>
+<footer><span>单独转发 index.html 即可使用工作台</span><a href="index.html">进入工作台 ↗</a></footer>
+</main></body></html>

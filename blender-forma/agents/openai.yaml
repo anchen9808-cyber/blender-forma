@@ -1,0 +1,4 @@
+interface:
+  display_name: "Forma 离线三维展示"
+  short_description: "从 Blender 工程或 GLB 生成可离线旋转、对照参考图的 Forma 展示网页"
+  default_prompt: "请用 $blender-forma 把这些模型做成离线交互展示页，打包并检查解压后的效果。"

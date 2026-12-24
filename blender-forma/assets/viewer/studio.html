@@ -1,0 +1,58 @@
+<input type="file" id="pick" accept=".glb,.gltf,.bin,.obj,.mtl,.stl,.fbx,.png,.jpg,.jpeg,.webp,.html,.blend" multiple hidden>
+<div id="workspaceTools">
+ <button id="edit" class="glass" aria-label="编辑作品" title="作品、参考图与视角" disabled><svg viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></svg><span>编辑作品</span></button>
+ <button id="tips" aria-label="导入说明" title="支持的文件与操作说明">?</button>
+</div>
+<div id="intro" hidden>拖入模型即可替换示例</div>
+<div id="dropZone" hidden><div><svg><use href="#plus"/></svg><b id="dropText">松开以导入作品</b><small>文件只在本机处理</small></div></div>
+<div id="job" hidden role="status"><i></i><span></span></div>
+<div id="toast" role="status" hidden></div>
+
+<dialog id="manager" class="panel">
+ <div class="modalHead"><h2>编辑作品</h2><button aria-label="关闭"><svg><use href="#x"/></svg></button></div>
+ <label class="caption">展示标题<input id="titleEdit" maxlength="52" placeholder="我的作品集"></label>
+ <div class="columns"><div class="collection"><div class="sectionTitle"><span>作品顺序</span><small id="total"></small></div><div id="rows"></div>
+ <div class="rowActions"><button id="up" title="上移" aria-label="上移">↑</button><button id="down" title="下移" aria-label="下移">↓</button><button id="remove" class="danger">移除</button></div></div>
+ <div class="fields">
+ <label>模型名称<input id="modelName" maxlength="56" placeholder="作品名称"></label>
+ <label>简短说明<input id="notes" maxlength="120" placeholder="材质、灵感或作者（选填）"></label>
+ <div class="pictureFields">
+  <div><span>参考图</span><button id="refPick" aria-label="选择参考图">＋ 添加图片</button><button id="refClear" class="cross" aria-label="移除参考图" hidden>×</button></div>
+  <div><span>预览图</span><button id="posterPick" aria-label="选择预览图">＋ 添加图片</button><button id="posterClear" class="cross" aria-label="移除预览图" hidden>×</button></div>
+ </div>
+ <input id="imagePick" type="file" accept=".png,.jpg,.jpeg,.webp" hidden>
+ <div class="two"><label>正面朝向<select id="orient"><option value="0">原始方向</option><option value="90">向右转 90°</option><option value="180">转 180°</option><option value="-90">向左转 90°</option></select></label>
+ <label>模型上方<select id="upright"><option value="0">Y 轴向上</option><option value="-90">Z 轴向上</option><option value="90">Z 轴向下</option><option value="180">Y 轴向下</option></select></label></div>
+ <label id="motionLabel" hidden>点击播放的动作<select id="motion"></select></label>
+ <div class="sectionTitle"><span>特写视角</span><small id="viewCount"></small></div>
+ <div id="marks"></div>
+ <div id="newMark"><input id="markName" placeholder="例如  侧面细节" aria-label="视角名称" maxlength="16"><button id="mark">保存当前视角</button></div>
+ <p class="sub" id="markHelp"></p>
+ </div></div>
+ <div class="bar"><button id="discard" class="ghost">取消</button><button id="apply" class="primary">应用更改</button></div>
+</dialog>
+
+<dialog id="sharing" class="panel">
+ <div class="modalHead"><h2>导出展示</h2><button aria-label="关闭"><svg><use href="#x"/></svg></button></div>
+ <label>展示标题<input id="shareName" maxlength="52"></label>
+ <label id="scopeLabel">展示内容<select id="scope"></select></label>
+ <div class="checks">
+ <label><input type="checkbox" id="shareRefs" checked> 附上参考图</label>
+ <label><input type="checkbox" id="sharePosters" checked> <span>附上预览图</span></label>
+ <label><input type="checkbox" id="shareLinks" checked> 显示模型下载入口</label>
+ </div>
+ <div class="estimate"><b id="estCount"></b><span id="estSize"></span></div>
+ <p class="sub">下载一个可独立打开的 HTML。页面含三维数据，隐藏下载入口也无法防止提取。可将成品拖回 Forma 继续编辑。</p>
+ <div class="bar"><button id="cancelShare" class="ghost">取消</button><button id="save" class="primary"><svg><use href="#arrow"/></svg>下载 HTML</button></div>
+</dialog>
+<dialog id="guide" class="panel">
+ <div class="modalHead"><h2>用自己的模型展示</h2><button aria-label="关闭"><svg><use href="#x"/></svg></button></div>
+ <div class="how">
+  <h3>01　导入作品</h3><p>点「导入模型」或直接拖入文件，可一次选择多个。第一次导入替换示例，之后追加到同一展台。优先用带贴图的 GLB，支持 Draco 和 Meshopt 压缩，也支持 glTF、OBJ、STL 和常见 FBX。外置贴图、BIN、MTL 请同时选中。</p>
+  <h3>02　调整展示</h3><p>拖动旋转，右键拖动平移，滚轮或双指缩放。点「编辑作品」可以命名、排序、选择正面、添加参考图或设置动作。单独查看一个模型时，也可以保存特写视角。</p>
+  <h3>03　保存与分享</h3><p>点「导出展示」下载独立网页。关闭前请导出保存，重新打开工作台会回到示例。将已导出的展示 HTML 拖回这里可继续编辑。</p>
+  <h3>已有 Blender 工程</h3><p>浏览器不能直接读取 .blend。Windows 可用完整项目中的「导入Blender.cmd」，或在 Blender 中选中作品，依次选择「文件 → 导出 → glTF 2.0」，格式选 GLB，勾选「选中的物体」。需要点击播放时一并导出动画。</p>
+ </div>
+ <button id="guideImport" class="primary">选择本地文件</button>
+</dialog>
+<dialog id="notice" class="panel"><div class="modalHead"><h2>导入提示</h2><button aria-label="关闭"><svg><use href="#x"/></svg></button></div><p id="warning"></p><div class="bar"><button id="helpButton" class="ghost">查看说明</button><button id="dismiss" class="primary">知道了</button></div></dialog>
